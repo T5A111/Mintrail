@@ -1,0 +1,39 @@
+services:
+  mintrail:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mintrail:latest
+    restart: unless-stopped
+    environment:
+      MINTRAIL_ADDR: ":8080"
+      MINTRAIL_DB: "/data/mintrail.db"
+      # Automatically matches MINTRAIL_DOMAIN (just set MINTRAIL_DOMAIN=pay.yourdomain.com)
+      MINTRAIL_BASE_URL: "${MINTRAIL_BASE_URL:-https://${MINTRAIL_DOMAIN:-localhost}}"
+      # Safe behind Caddy reverse proxy so rate limiting sees real client IPs
+      MINTRAIL_TRUST_PROXY: "true"
+      MINTRAIL_SHOW_LANDING: "${MINTRAIL_SHOW_LANDING:-false}"
+    volumes:
+      - mintrail_data:/data
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - mintrail
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      MINTRAIL_DOMAIN: "${MINTRAIL_DOMAIN:-localhost}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  mintrail_data:
+  caddy_data:
+  caddy_config:
