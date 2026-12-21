@@ -1,0 +1,7 @@
+# Mintrail Automatic HTTPS Reverse Proxy (Caddy)
+# Set MINTRAIL_DOMAIN=pay.yourdomain.com in .env or environment before running:
+#   docker compose up -d
+{$MINTRAIL_DOMAIN:localhost} {
+	encode gzip zstd
+	reverse_proxy mintrail:8080
+}
