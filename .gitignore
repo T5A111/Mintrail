@@ -1,0 +1,33 @@
+# Binaries
+bin/
+release-*/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# SQLite data
+*.db
+*.db-shm
+*.db-wal
+data/
+
+# Frontend
+web/node_modules/
+web/dist/
+!web/dist/.gitkeep
+*.tsbuildinfo
+
+# IDE & OS
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.env
+
+# Archives & internal vendor docs
+*.tar.gz
+*.zip
+VENDOR_PRO_SALES_GUIDE.md
